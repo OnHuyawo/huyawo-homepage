@@ -57,7 +57,7 @@
         <a href="#products">Research tracks</a>
         <a href="#principles">Method</a>
         <a href="https://research.huyawo.com/">Research notes</a>
-        <a href="https://blog.huyawo.com/">Blog</a>
+        <a href="https://antoniovfranco.com/">Blog</a>
       </nav>
       <details class="language-picker">
         <summary class="button button-small" aria-label="Language (EN)"><bdi>EN ▾</bdi></summary>
@@ -98,7 +98,7 @@
       </div>
     </section>
 
-    <section class="mosaic shell" aria-label="Method">
+    <section class="mosaic shell" id="evaluation" aria-label="Method">
       <article class="mosaic-card mosaic-dark" data-reveal>
         <div class="mosaic-top"><span>Evaluation</span><span>01 / 02</span></div>
         <h2>What makes a candidate better?</h2>
@@ -142,14 +142,14 @@
         <article class="product-card product-quant" data-reveal>
           <div class="product-card-top"><p class="product-number">Research track 01</p><p class="product-family">Circuits</p></div>
           <div class="product-visual visual-quant" aria-hidden="true"><div class="quant-stack"><span></span><span></span><span></span><span></span><span></span></div><div class="visual-letter">Q</div></div>
-          <div class="product-card-content"><h3>Quantum compilation</h3><p>In Google Quantum AI’s Verifiable Quantum Circuit Compilation challenge, we ask how much a circuit’s resource cost can fall while preserving its computation.</p><div class="product-tags"><span>Circuits</span><span>Cost</span><span>Verification</span></div></div>
-          <a class="product-link" href="https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation">Competition brief <span class="link-circle" aria-hidden="true"></span></a>
+          <div class="product-card-content"><h3>Quantum compilation</h3><p>How much can we reduce the resources a quantum circuit needs while keeping its computation intact?</p><div class="product-tags"><span>Circuits</span><span>Cost</span><span>Verification</span></div></div>
+          <a class="product-link" href="#evaluation">Evaluation <span class="link-circle" aria-hidden="true"></span></a>
         </article>
         <article class="product-card product-adapt" data-reveal>
           <div class="product-card-top"><p class="product-number">Research track 02</p><p class="product-family">Packing</p></div>
           <div class="product-visual visual-adapt" aria-hidden="true"><div class="adapt-rings"><span></span><span></span><span></span></div><div class="adapt-core"></div></div>
-          <div class="product-card-content"><h3>Geometric optimization</h3><p>Squares in Squares asks how small an enclosing square can be while holding a given number of unit squares without overlap.</p><div class="product-tags"><span>Packing</span><span>Constraints</span><span>Scale</span></div></div>
-          <a class="product-link" href="https://www.kaggle.com/competitions/squares-in-squares">Competition brief <span class="link-circle" aria-hidden="true"></span></a>
+          <div class="product-card-content"><h3>Geometric optimization</h3><p>What is the smallest square that can hold a given number of unit squares without overlap?</p><div class="product-tags"><span>Packing</span><span>Constraints</span><span>Scale</span></div></div>
+          <a class="product-link" href="#evaluation">Evaluation <span class="link-circle" aria-hidden="true"></span></a>
         </article>
         <article class="product-card product-agentic" data-reveal>
           <div class="product-card-top"><p class="product-number">Method 01</p><p class="product-family">Comparison</p></div>
@@ -180,22 +180,22 @@
 
     <section class="solutions-section" id="solutions" aria-labelledby="solutions-title">
       <div class="shell solutions-panel" data-reveal>
-        <div class="solutions-copy"><p class="eyebrow">Independent research lab</p><h2 id="solutions-title">Why competitions?</h2><p>Project Numina’s use of mathematics competitions inspired how Antonio set up Huyawo. The lab works independently and has no affiliation with Project Numina.</p><a href="https://projectnumina.ai/" class="button button-light">About Project Numina</a></div>
+        <div class="solutions-copy"><p class="eyebrow">Independent research lab</p><h2 id="solutions-title">Why competitions?</h2><p>Competitions give us a common problem, a set of constraints and a way to check each candidate. We use those benchmarks to study which improvements carry over to other cases.</p><a href="#products" class="button button-light">Research tracks</a></div>
         <div class="solutions-aside"><div class="aside-label">Experiment record</div><div class="solution-line"><span>Research question</span><strong>01</strong></div><div class="solution-line"><span>Baseline</span><strong>02</strong></div><div class="solution-line"><span>Constraints</span><strong>03</strong></div><div class="solution-line"><span>Checks</span><strong>04</strong></div><p>A record should let another reader reconstruct the comparison.</p></div>
       </div>
     </section>
 
     <section class="knowledge-section section shell" aria-labelledby="knowledge-title">
-      <div class="section-heading knowledge-heading" data-reveal><p class="eyebrow">Further reading</p><h2 id="knowledge-title">Notes from Huyawo.</h2><p>Two public collections offer background on the lab’s technical interests.</p></div>
+      <div class="section-heading knowledge-heading" data-reveal><p class="eyebrow">Further reading</p><h2 id="knowledge-title">Notes and essays</h2><p>Read the lab’s research notes or explore its founder’s personal blog.</p></div>
       <div class="knowledge-grid">
         <article class="knowledge-card knowledge-research" data-reveal><p class="knowledge-index">01 / Research notes</p><div><h3>Huyawo Research</h3><p>Technical notes on experiments and evaluation methods.</p></div><a class="button button-outline" href="https://research.huyawo.com/">Read the notes</a></article>
-        <article class="knowledge-card knowledge-blog" data-reveal><p class="knowledge-index">02 / Blog</p><div><h3>Huyawo Blog</h3><p>Articles on engineering choices and the questions behind them.</p></div><a class="button button-outline" href="https://blog.huyawo.com/">Read the blog</a></article>
+        <article class="knowledge-card knowledge-blog" data-reveal><p class="knowledge-index">02 / Blog</p><div><h3><bdi lang="en">Antonio's Blog</bdi></h3><p>Antonio V. Franco writes about mathematics, computing and the engineering decisions behind his work.</p></div><a class="button button-outline" href="https://antoniovfranco.com/">Read Antonio’s articles</a></article>
       </div>
     </section>
 
     <section class="closing shell" data-reveal><div><p class="eyebrow">Public code</p><h2>Inside<br>the lab.</h2></div><div class="closing-side"><p>Browse Huyawo’s public repositories and their documentation.</p><a class="button" href="https://github.com/OnHuyawo" target="_blank" rel="noopener noreferrer">Huyawo on GitHub</a></div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-top"><div class="footer-identity"><a class="footer-brand" href="#top"><img src="/assets/huyawo-mark.png" width="36" height="36" alt=""><span>Huyawo</span></a><p>Independent research lab</p></div><nav aria-label="Navigation" class="footer-nav"><div><a href="#products">Research tracks</a><a href="#principles">Method</a><a href="https://github.com/OnHuyawo">GitHub</a></div><div><a href="#solutions">The lab</a><a href="https://research.huyawo.com/">Research notes</a><a href="https://blog.huyawo.com/">Blog</a></div></nav></div><div class="shell footer-bottom"><span>© 2026 Huyawo</span><span>Mathematical optimization and quantum computing.</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-top"><div class="footer-identity"><a class="footer-brand" href="#top"><img src="/assets/huyawo-mark.png" width="36" height="36" alt=""><span>Huyawo</span></a><p>Independent research lab</p></div><nav aria-label="Navigation" class="footer-nav"><div><a href="#products">Research tracks</a><a href="#principles">Method</a><a href="https://github.com/OnHuyawo">GitHub</a></div><div><a href="#solutions">The lab</a><a href="https://research.huyawo.com/">Research notes</a><a href="https://antoniovfranco.com/">Blog</a></div></nav></div><div class="shell footer-bottom"><span>© 2026 Huyawo</span><span>Mathematical optimization and quantum computing.</span></div></footer>
 </body>
 </html>

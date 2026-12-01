@@ -57,7 +57,7 @@
         <a href="#products">研究テーマ</a>
         <a href="#principles">研究手法</a>
         <a href="https://research.huyawo.com/">研究ノート</a>
-        <a href="https://blog.huyawo.com/">ブログ</a>
+        <a href="https://antoniovfranco.com/">ブログ</a>
       </nav>
       <details class="language-picker">
         <summary class="button button-small" aria-label="言語 (JA)"><bdi>JA ▾</bdi></summary>
@@ -98,7 +98,7 @@
       </div>
     </section>
 
-    <section class="mosaic shell" aria-label="研究手法">
+    <section class="mosaic shell" id="evaluation" aria-label="研究手法">
       <article class="mosaic-card mosaic-dark" data-reveal>
         <div class="mosaic-top"><span>評価</span><span>01 / 02</span></div>
         <h2>よりよい解とは？</h2>
@@ -142,14 +142,14 @@
         <article class="product-card product-quant" data-reveal>
           <div class="product-card-top"><p class="product-number">研究テーマ 01</p><p class="product-family">回路</p></div>
           <div class="product-visual visual-quant" aria-hidden="true"><div class="quant-stack"><span></span><span></span><span></span><span></span><span></span></div><div class="visual-letter">Q</div></div>
-          <div class="product-card-content"><h3>量子回路のコンパイル</h3><p>Google Quantum AI の Verifiable Quantum Circuit Compilation では、計算内容を保ったまま回路に必要な資源をどこまで減らせるかを調べています。</p><div class="product-tags"><span>回路</span><span>コスト</span><span>検証</span></div></div>
-          <a class="product-link" href="https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation">競技の課題を読む <span class="link-circle" aria-hidden="true"></span></a>
+          <div class="product-card-content"><h3>量子回路のコンパイル</h3><p>計算内容を変えずに、量子回路が必要とする資源をどこまで減らせるでしょうか。</p><div class="product-tags"><span>回路</span><span>コスト</span><span>検証</span></div></div>
+          <a class="product-link" href="#evaluation">評価 <span class="link-circle" aria-hidden="true"></span></a>
         </article>
         <article class="product-card product-adapt" data-reveal>
           <div class="product-card-top"><p class="product-number">研究テーマ 02</p><p class="product-family">充填</p></div>
           <div class="product-visual visual-adapt" aria-hidden="true"><div class="adapt-rings"><span></span><span></span><span></span></div><div class="adapt-core"></div></div>
-          <div class="product-card-content"><h3>幾何最適化</h3><p>Squares in Squares の問いは、与えられた数の単位正方形を重ねずに収めるとき、外側の正方形をどこまで小さくできるかというものです。</p><div class="product-tags"><span>充填</span><span>制約条件</span><span>規模</span></div></div>
-          <a class="product-link" href="https://www.kaggle.com/competitions/squares-in-squares">競技の課題を読む <span class="link-circle" aria-hidden="true"></span></a>
+          <div class="product-card-content"><h3>幾何最適化</h3><p>与えられた数の単位正方形を重ねずに収めるには、外側の正方形をどこまで小さくできるでしょうか。</p><div class="product-tags"><span>充填</span><span>制約条件</span><span>規模</span></div></div>
+          <a class="product-link" href="#evaluation">評価 <span class="link-circle" aria-hidden="true"></span></a>
         </article>
         <article class="product-card product-agentic" data-reveal>
           <div class="product-card-top"><p class="product-number">研究手法 01</p><p class="product-family">比較</p></div>
@@ -180,22 +180,22 @@
 
     <section class="solutions-section" id="solutions" aria-labelledby="solutions-title">
       <div class="shell solutions-panel" data-reveal>
-        <div class="solutions-copy"><p class="eyebrow">独立研究室</p><h2 id="solutions-title">なぜ競技なのか？</h2><p>Project Numina が数学競技を研究に取り入れる姿勢は、Antonio が Huyawo を立ち上げる際の着想源となりました。Huyawo は独立した研究室で、Project Numina との所属関係はありません。</p><a href="https://projectnumina.ai/" class="button button-light">Project Numina について</a></div>
+        <div class="solutions-copy"><p class="eyebrow">独立研究室</p><h2 id="solutions-title">なぜ競技なのか？</h2><p>競技では、共通の課題と制約、そして各解を検証する方法が用意されています。これらを基準に、どの改善がほかの条件でも有効かを調べます。</p><a href="#products" class="button button-light">研究テーマ</a></div>
         <div class="solutions-aside"><div class="aside-label">実験記録</div><div class="solution-line"><span>研究上の問い</span><strong>01</strong></div><div class="solution-line"><span>基準となる解</span><strong>02</strong></div><div class="solution-line"><span>制約条件</span><strong>03</strong></div><div class="solution-line"><span>検査</span><strong>04</strong></div><p>読者が比較の過程を再現できる記録を残します。</p></div>
       </div>
     </section>
 
     <section class="knowledge-section section shell" aria-labelledby="knowledge-title">
-      <div class="section-heading knowledge-heading" data-reveal><p class="eyebrow">関連資料</p><h2 id="knowledge-title">Huyawo のノート</h2><p>研究室が関心を寄せる技術的な話題を、二つの公開資料集で紹介しています。</p></div>
+      <div class="section-heading knowledge-heading" data-reveal><p class="eyebrow">関連資料</p><h2 id="knowledge-title">ノートと記事</h2><p>研究室の研究ノートと、設立者の個人ブログを紹介します。</p></div>
       <div class="knowledge-grid">
         <article class="knowledge-card knowledge-research" data-reveal><p class="knowledge-index">01 / 研究ノート</p><div><h3>Huyawo Research</h3><p>実験と評価手法についての技術ノート。</p></div><a class="button button-outline" href="https://research.huyawo.com/">ノートを読む</a></article>
-        <article class="knowledge-card knowledge-blog" data-reveal><p class="knowledge-index">02 / ブログ</p><div><h3>Huyawo Blog</h3><p>技術上の選択と、その背景にある問いについての記事。</p></div><a class="button button-outline" href="https://blog.huyawo.com/">ブログを読む</a></article>
+        <article class="knowledge-card knowledge-blog" data-reveal><p class="knowledge-index">02 / ブログ</p><div><h3><bdi lang="en">Antonio's Blog</bdi></h3><p>Antonio V. Franco が、数学や計算、仕事の中で直面する技術的な選択について綴ります。</p></div><a class="button button-outline" href="https://antoniovfranco.com/">Antonio の記事を読む</a></article>
       </div>
     </section>
 
     <section class="closing shell" data-reveal><div><p class="eyebrow">公開コード</p><h2>研究室を<br>のぞく</h2></div><div class="closing-side"><p>Huyawo の公開リポジトリとドキュメントをご覧ください。</p><a class="button" href="https://github.com/OnHuyawo" target="_blank" rel="noopener noreferrer">GitHub で Huyawo を見る</a></div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-top"><div class="footer-identity"><a class="footer-brand" href="#top"><img src="/assets/huyawo-mark.png" width="36" height="36" alt=""><span>Huyawo</span></a><p>独立研究室</p></div><nav aria-label="ナビゲーション" class="footer-nav"><div><a href="#products">研究テーマ</a><a href="#principles">研究手法</a><a href="https://github.com/OnHuyawo">GitHub</a></div><div><a href="#solutions">研究室</a><a href="https://research.huyawo.com/">研究ノート</a><a href="https://blog.huyawo.com/">ブログ</a></div></nav></div><div class="shell footer-bottom"><span>© 2026 Huyawo</span><span>数理最適化と量子計算</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-top"><div class="footer-identity"><a class="footer-brand" href="#top"><img src="/assets/huyawo-mark.png" width="36" height="36" alt=""><span>Huyawo</span></a><p>独立研究室</p></div><nav aria-label="ナビゲーション" class="footer-nav"><div><a href="#products">研究テーマ</a><a href="#principles">研究手法</a><a href="https://github.com/OnHuyawo">GitHub</a></div><div><a href="#solutions">研究室</a><a href="https://research.huyawo.com/">研究ノート</a><a href="https://antoniovfranco.com/">ブログ</a></div></nav></div><div class="shell footer-bottom"><span>© 2026 Huyawo</span><span>数理最適化と量子計算</span></div></footer>
 </body>
 </html>
