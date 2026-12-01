@@ -11,3 +11,23 @@
     document.querySelectorAll('[data-reveal]').forEach(function(el){observer.observe(el)});
   }
 })();
+
+const languagePicker = document.querySelector('.language-picker');
+if (languagePicker) {
+  document.addEventListener('click', (event) => {
+    if (!languagePicker.contains(event.target)) languagePicker.open = false;
+  });
+  languagePicker.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && languagePicker.open) {
+      languagePicker.open = false;
+      languagePicker.querySelector('summary').focus();
+    }
+  });
+  languagePicker.addEventListener('toggle', () => {
+    const menu = document.querySelector('.menu-toggle');
+    if (languagePicker.open && menu && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      document.getElementById('main-navigation').classList.remove('open');
+    }
+  });
+}

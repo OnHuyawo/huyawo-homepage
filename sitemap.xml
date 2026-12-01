@@ -1,1 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://huyawo.com/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://huyawo.com/</loc></url>
+  <url><loc>https://huyawo.com/hi/</loc></url>
+  <url><loc>https://huyawo.com/pt/</loc></url>
+  <url><loc>https://huyawo.com/es/</loc></url>
+  <url><loc>https://huyawo.com/it/</loc></url>
+  <url><loc>https://huyawo.com/fr/</loc></url>
+  <url><loc>https://huyawo.com/de/</loc></url>
+  <url><loc>https://huyawo.com/el/</loc></url>
+  <url><loc>https://huyawo.com/tr/</loc></url>
+  <url><loc>https://huyawo.com/fa/</loc></url>
+  <url><loc>https://huyawo.com/ar/</loc></url>
+  <url><loc>https://huyawo.com/ru/</loc></url>
+  <url><loc>https://huyawo.com/uk/</loc></url>
+  <url><loc>https://huyawo.com/zh/</loc></url>
+  <url><loc>https://huyawo.com/ja/</loc></url>
+  <url><loc>https://huyawo.com/ko/</loc></url>
+</urlset>
