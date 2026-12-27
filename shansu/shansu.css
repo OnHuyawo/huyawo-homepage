@@ -458,3 +458,22 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .shansu-nav a:hover {background:var(--surface);color:var(--text);}
 .shansu-nav a[aria-current="location"] {background:var(--inverse-bg);color:var(--inverse);}
 @media(max-width:580px){.shansu-nav {gap:.17rem;border-radius:1.35rem;padding:.25rem;}.shansu-nav a{padding:.35rem .57rem;min-block-size:2.3rem;font-size:.85rem;}.site-header .shansu-brand .huyawo-wordmark img{display:block;}.shansu-brand .shansu-wordmark{padding:0;border:0;}}
+
+/* Keep one continuous segmented row on every screen and locale. */
+.shansu-nav {display:inline-flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;max-inline-size:100%;inline-size:max-content;white-space:nowrap;scrollbar-width:none;overscroll-behavior-inline:contain;vertical-align:middle;border-radius:999px;}
+.shansu-nav::-webkit-scrollbar {display:none;}
+.shansu-nav a {flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;min-block-size:2.35rem;outline-offset:-2px;color:var(--text);}
+.shansu-nav a:hover {background:transparent;color:var(--text);}
+.shansu-nav a[aria-current="location"],.shansu-nav a[aria-current="location"]:hover {background:#ededed;color:#181818;}
+[data-theme="dark"] .shansu-nav a[aria-current="location"],[data-theme="dark"] .shansu-nav a[aria-current="location"]:hover {background:#303030;color:#fff;}
+.shansu-nav a:focus-visible {outline:2px solid var(--focus);outline-offset:-2px;}
+@media(max-width:580px){.shansu-nav{border-radius:999px;gap:.12rem;padding:.2rem;}.shansu-nav a{min-block-size:2.25rem;padding:.32rem .58rem;font-size:.85rem;}}
+/* The footer repeats the same brand, with smaller authorship and stacked links. */
+.site-footer .shansu-brand .brand-wordmark {display:flex;align-items:center;gap:.36rem;font-size:clamp(1.05rem,2.3vw,1.57rem);}
+.site-footer .shansu-brand img {inline-size:1.58rem;block-size:1.58rem;object-fit:contain;background:transparent;flex:none;}
+.site-footer .shansu-brand .shansu-wordmark {border:0;padding:0;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-weight:500;}
+.site-footer .footer-row {align-items:flex-start;padding-block:2.25rem;gap:1.5rem 3rem;}
+.site-footer .footer-credit {margin-block-start:.5rem;font-size:.8rem;color:var(--muted);}
+.site-footer .footer-description {margin-block-start:.6rem;font-size:.92rem;max-inline-size:46ch;}
+.site-footer .footer-links {display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:.4rem;}
+@media(max-width:580px){.site-footer .footer-row{flex-direction:column;gap:1.25rem;}.site-footer .shansu-brand .brand-wordmark{font-size:1.05rem;gap:.22rem;}.site-footer .shansu-brand img{inline-size:1.35rem;block-size:1.35rem;}}
