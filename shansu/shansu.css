@@ -477,3 +477,6 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .site-footer .footer-description {margin-block-start:.6rem;font-size:.92rem;max-inline-size:46ch;}
 .site-footer .footer-links {display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:.4rem;}
 @media(max-width:580px){.site-footer .footer-row{flex-direction:column;gap:1.25rem;}.site-footer .shansu-brand .brand-wordmark{font-size:1.05rem;gap:.22rem;}.site-footer .shansu-brand img{inline-size:1.35rem;block-size:1.35rem;}}
+
+/* Preserve the supplied project header icon, including its original pale background. */
+.site-header .shansu-brand .huyawo-wordmark .project-header-icon {background:transparent;border-radius:.35rem;}
