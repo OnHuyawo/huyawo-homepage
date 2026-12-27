@@ -1,25 +1,82 @@
 (() => {
-  const key = 'huyawo-shansu-theme';
+  'use strict';
   const root = document.documentElement;
-  const button = document.querySelector('.theme-toggle');
-  if (!button) return;
-  function apply(theme, persist) {
-    root.dataset.theme = theme === 'light' ? 'light' : 'dark';
-    const action = root.dataset.theme === 'dark' ? button.dataset.lightLabel : button.dataset.darkLabel;
-    button.setAttribute('aria-label', action);
-    button.title = action;
-    const color = document.querySelector('meta[name="theme-color"]');
-    if (color) color.content = root.dataset.theme === 'light' ? '#ffffff' : '#111316';
-    if (persist) {
-      try { localStorage.setItem(key, root.dataset.theme); } catch (_) {}
+  const params = new URLSearchParams(location.search);
+  const picker = document.querySelector('details.language');
+  const choices = [...(picker?.querySelectorAll('a[data-lang-choice]') || [])];
+  const languagePaths = new Map(choices.map(link => [link, link.href]));
+  const theme = document.querySelector('.theme-switch');
+
+  function selectTheme(value) {
+    root.dataset.theme = value;
+    theme?.setAttribute('aria-pressed', String(value === 'light'));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', value === 'light' ? '#ffffff' : '#000000');
+  }
+  selectTheme(root.dataset.theme);
+  theme?.addEventListener('click', () => {
+    const value = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('hw-editorial-theme', value); localStorage.setItem('huyawo-shansu-theme', value); } catch (_) {}
+    selectTheme(value);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'hw-editorial-theme') selectTheme(event.newValue === 'light' ? 'light' : 'dark');
+  });
+
+  function saveLanguage(code) {
+    try { localStorage.setItem('hw-language', code); } catch (_) {}
+    if (location.protocol === 'https:') {
+      try {
+        document.cookie = 'hw-language=' + code + '; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+      } catch (_) {} // A blocked preference must never interfere with navigation.
     }
   }
-  apply(root.dataset.theme, false);
-  button.hidden = false;
-  button.addEventListener('click', () => apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
-  window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) {
-      try { apply(localStorage.getItem(key), false); } catch (_) {}
+  function targetFor(link, { userSwitch = false } = {}) {
+    const target = new URL(languagePaths.get(link));
+    const query = new URLSearchParams(location.search);
+    query.delete('lang');
+    const currentLanguage = root.lang.toLowerCase().split('-')[0];
+    const differentLanguage = currentLanguage !== link.dataset.langChoice;
+    if (userSwitch && differentLanguage && document.querySelector('.home-feed #article-search')) {
+      query.delete('search');
+    }
+    target.search = query.toString();
+    target.hash = location.hash;
+    return target;
+  }
+  let saved;
+  try { saved = localStorage.getItem('hw-language'); } catch (_) {}
+  if (document.body.hasAttribute('data-language-entry')) {
+    const requested = choices.find(link => link.dataset.langChoice === params.get('lang'));
+    const choice = requested || choices.find(link => link.dataset.langChoice === saved);
+    if (choice && (choice.dataset.langChoice !== 'en' || requested)) {
+      if (requested) saveLanguage(choice.dataset.langChoice);
+      location.replace(targetFor(choice));
+      return;
+    }
+  }
+  // Prepare native link destinations before activation (touch, keyboard or new tab).
+  function refreshLanguageLinks() {
+    for (const link of choices) link.href = targetFor(link, { userSwitch: true });
+  }
+  refreshLanguageLinks();
+  window.addEventListener('hashchange', refreshLanguageLinks);
+  window.addEventListener('popstate', refreshLanguageLinks);
+  for (const link of choices) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      saveLanguage(link.dataset.langChoice);
+    });
+  }
+  document.addEventListener('click', event => {
+    if (picker?.open && !picker.contains(event.target)) picker.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (picker?.open && event.key === 'Escape') {
+      picker.open = false;
+      picker.querySelector('summary').focus();
     }
   });
+
+
 })();

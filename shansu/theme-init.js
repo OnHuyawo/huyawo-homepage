@@ -1,8 +1,11 @@
 (() => {
-  const root = document.documentElement;
+  const html = document.documentElement;
+  html.classList.add('js');
   try {
-    if (localStorage.getItem('huyawo-shansu-theme') === 'light') root.dataset.theme = 'light';
+    const current = localStorage.getItem('hw-editorial-theme');
+    const legacy = localStorage.getItem('huyawo-shansu-theme');
+    if (current === 'light' || (current === null && legacy === 'light')) html.dataset.theme = 'light';
   } catch (_) {}
   const color = document.querySelector('meta[name="theme-color"]');
-  if (color) color.content = root.dataset.theme === 'light' ? '#ffffff' : '#111316';
+  if (color) color.content = html.dataset.theme === 'light' ? '#ffffff' : '#000000';
 })();
