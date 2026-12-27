@@ -83,14 +83,15 @@
   if (sectionNav) {
     const links = [...sectionNav.querySelectorAll('a[href^="#"]')];
     const items = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) })).filter(item => item.section);
-    let pending = null, scheduled = false, expiry = null;
     const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const headerOffset = () => {
       const header = document.querySelector('.site-header');
       return (header ? header.getBoundingClientRect().height : 0) + 5;
     };
-    const maximumScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const destination = item => Math.max(0, Math.min(maximumScroll(), window.scrollY + item.section.getBoundingClientRect().top - headerOffset()));
+    const destination = item => Math.max(0, Math.min(
+      document.documentElement.scrollHeight - window.innerHeight,
+      window.scrollY + item.section.getBoundingClientRect().top - headerOffset()
+    ));
     function revealHorizontally(link) {
       const container = sectionNav.getBoundingClientRect();
       const item = link.getBoundingClientRect();
@@ -98,77 +99,29 @@
       const delta = item.left < container.left + inset ? item.left - container.left - inset : item.right > container.right - inset ? item.right - container.right + inset : 0;
       if (Math.abs(delta) > 1) sectionNav.scrollBy({ left: delta, behavior: 'auto' });
     }
-    function activate(item) {
+    function select(item) {
       for (const entry of items) {
         if (entry === item) entry.link.setAttribute('aria-current', 'location');
         else entry.link.removeAttribute('aria-current');
       }
       if (item) revealHorizontally(item.link);
     }
-    function fromScroll() {
-      if (pending || !items.length) return;
-      const threshold = headerOffset() + 95;
-      let active = items[0];
-      if (window.scrollY >= maximumScroll() - 3 && maximumScroll() > 0) active = items[items.length - 1];
-      else for (const item of items) if (item.section.getBoundingClientRect().top <= threshold) active = item;
-      activate(active);
-    }
-    function finish() {
-      clearTimeout(expiry); expiry = null;
-      const completed = pending; pending = null;
-      if (completed && Math.abs(window.scrollY - destination(completed)) <= 5) activate(completed);
-      else fromScroll();
-    }
-    function interrupt() {
-      if (!pending) return;
-      window.scrollTo({ top: window.scrollY, behavior: 'instant' });
-      pending = null; clearTimeout(expiry); expiry = null;
-      fromScroll();
-    }
-    function go(item, addHistory) {
-      if (!item) return;
-      clearTimeout(expiry);
-      pending = item;
-      activate(item);
-      if (addHistory && location.hash !== item.link.hash) { history.pushState(null, '', item.link.hash); refreshLanguageLinks(); }
-      const target = destination(item);
-      if (Math.abs(window.scrollY - target) <= 3) { finish(); return; }
-      window.scrollTo({ top: target, behavior: reduced() ? 'instant' : 'smooth' });
-      if (reduced()) { finish(); return; }
-      expiry = setTimeout(finish, 2200);
+    function fromHash() {
+      select(items.find(item => item.link.hash === location.hash) || items[0]);
     }
     for (const item of items) item.link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      go(item, true);
+      select(item);
+      if (location.hash !== item.link.hash) {
+        history.pushState(null, '', item.link.hash);
+        refreshLanguageLinks();
+      }
+      window.scrollTo({ top: destination(item), behavior: reduced() ? 'instant' : 'smooth' });
     });
-    function fromHash() {
-      const selected = items.find(item => item.link.hash === location.hash);
-      if (selected) { if (pending !== selected) go(selected, false); }
-      else { interrupt(); fromScroll(); }
-    }
+    // Selection belongs to the URL and explicit user choice. Manual scrolling never resets it.
     window.addEventListener('hashchange', fromHash);
     window.addEventListener('popstate', fromHash);
-    window.addEventListener('wheel', interrupt, { passive: true });
-    window.addEventListener('touchstart', event => { if (!sectionNav.contains(event.target)) interrupt(); }, { passive: true });
-    window.addEventListener('pointerdown', event => { if (!sectionNav.contains(event.target)) interrupt(); }, { passive: true });
-    window.addEventListener('keydown', event => {
-      if (['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(event.key) && !sectionNav.contains(event.target)) interrupt();
-    });
-    window.addEventListener('scroll', () => {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(() => {
-        scheduled = false;
-        if (pending) { if (Math.abs(window.scrollY - destination(pending)) <= 5) finish(); }
-        else fromScroll();
-      });
-    }, { passive: true });
-    window.addEventListener('scrollend', () => {
-      if (pending && Math.abs(window.scrollY - destination(pending)) <= 5) finish();
-    }, { passive: true });
-    const initial = items.find(item => item.link.hash === location.hash);
-    if (initial) activate(initial);
-    else fromScroll();
+    fromHash();
   }
 })();
