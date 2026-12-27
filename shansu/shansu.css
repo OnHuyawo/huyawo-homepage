@@ -447,3 +447,14 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 [dir="rtl"] :is(.shansu-masthead h1),:lang(hi) :is(.shansu-masthead h1) {letter-spacing:normal;}
 @media(max-width:580px){.shansu-brand{gap:.4rem}.site-header .shansu-brand .brand-wordmark{font-size:1.05rem;gap:.22rem}.site-header .shansu-brand img{inline-size:1.35rem;block-size:1.35rem}.shansu-brand .shansu-wordmark{padding-inline-start:.4rem}.shansu-masthead h1{font-size:clamp(2.03rem,8vw,3.1rem);letter-spacing:-.035em;}.header-tools{flex-shrink:0;}.shansu-nav{gap:.35rem .85rem;}}
 @media(max-width:360px){.shansu-brand .huyawo-wordmark img{display:none}.site-header .shansu-brand .brand-wordmark{font-size:.99rem}.shansu-brand .shansu-wordmark img{inline-size:1.16rem;block-size:1.16rem}.header-tools{gap:0;}}
+
+/* Three requested landing-page refinements; the editorial system is unchanged. */
+.site-header .shansu-brand .huyawo-wordmark img {background:transparent;border-radius:0;}
+.site-header .shansu-brand .shansu-wordmark {border:0;padding:0;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-weight:500;}
+.shansu-masthead .home-spotlight-copy {text-align:center;}
+.shansu-masthead h1,.shansu-masthead .home-spotlight-deck {margin-inline:auto;}
+.shansu-nav {display:inline-flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.18rem;padding:.26rem;margin-block-start:1.25rem;max-inline-size:100%;border:1px solid var(--line);border-radius:999px;vertical-align:middle;}
+.shansu-nav a {display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:.38rem .85rem;min-block-size:2.35rem;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:650;overflow-wrap:anywhere;}
+.shansu-nav a:hover {background:var(--surface);color:var(--text);}
+.shansu-nav a[aria-current="location"] {background:var(--inverse-bg);color:var(--inverse);}
+@media(max-width:580px){.shansu-nav {gap:.17rem;border-radius:1.35rem;padding:.25rem;}.shansu-nav a{padding:.35rem .57rem;min-block-size:2.3rem;font-size:.85rem;}.site-header .shansu-brand .huyawo-wordmark img{display:block;}.shansu-brand .shansu-wordmark{padding:0;border:0;}}
