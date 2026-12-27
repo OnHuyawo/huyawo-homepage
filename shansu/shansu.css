@@ -149,3 +149,48 @@ nav a:hover, .footer-base a:hover { color: var(--blue); text-decoration: underli
 [dir=rtl] .article-arrow svg {transform:scaleX(-1);}
 @media(max-width:650px){.article-card a{grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:13px;padding:12px;align-items:start}.article-copy,[dir=rtl] .article-copy{padding:0}.article-copy h3{font-size:clamp(17px,4.1vw,22px);line-height:1.3}.article-copy p{font-size:14px;margin-top:8px}.article-meta{font-size:12px;margin-top:10px}.article-arrow{width:36px;height:36px}.article-cover{border-radius:10px}.article-section h2{margin-bottom:20px}}
 @media(max-width:360px){.article-card a{grid-template-columns:1fr}.article-cover{max-width:120px}.article-copy h3{font-size:19px}}
+
+/* The explicit theme is dark by default; persisted light is read before styles load. */
+.header-controls {display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.theme-toggle {background:#fff;border:1px solid var(--line);color:var(--muted);width:42px;height:42px;border-radius:50%;padding:0;display:inline-grid;place-items:center;cursor:pointer;flex-shrink:0;}
+.theme-toggle[hidden] {display:none;}
+.theme-toggle:hover {color:var(--blue);background:#edf5ff;}
+.theme-toggle:focus-visible {outline:3px solid #076ae7;outline-offset:3px;}
+.theme-toggle svg {width:21px;height:21px;}
+[data-theme="dark"] .theme-toggle .moon-icon,[data-theme="light"] .theme-toggle .sun-icon {display:none;}
+:root[data-theme="dark"] {color-scheme:dark;--ink:#f2f4f7;--muted:#bec6d1;--blue:#8bbcff;--line:#343b45;--soft:#1c2128;}
+[data-theme="dark"] body {background:#111316;color:var(--ink);}
+[data-theme="dark"] .site-header {background:#111316;border-color:var(--line);}
+[data-theme="dark"] .skip-link {background:#20262e;}
+[data-theme="dark"] .brand-separator {background:#4a515e;}
+[data-theme="dark"] .huyawo img {background:#f7f8ff;border-radius:9px;padding:2px;}
+[data-theme="dark"] .status {background:#233952;color:#a7d2ff;}
+[data-theme="dark"] .status-dot {background:#75aeff;}
+[data-theme="dark"] .primary {background:#edf3ff;color:#121b2a;border-color:#edf3ff;}
+[data-theme="dark"] .primary:hover {background:#bcd8ff;border-color:#bcd8ff;}
+[data-theme="dark"] .secondary {background:#1e252d;border-color:#475361;color:#edf2fa;}
+[data-theme="dark"] .secondary:hover {background:#293e5b;border-color:#7aa9ed;color:#c3dfff;}
+[data-theme="dark"] .cover {background:#1a2434;}
+[data-theme="dark"] .eyebrow {color:#a9c9f6;}
+[data-theme="dark"] .research-card {background:#1c2128;border-color:#363e48;}
+[data-theme="dark"] .research-card.blue {background:linear-gradient(145deg,#1b2f45,#202c46);border-color:#344b68;}
+[data-theme="dark"] .card-index {background:#26364a;color:#a7ceff;border-color:#4d6686;}
+[data-theme="dark"] .evidence-section {background:#15191f;border-color:var(--line);}
+[data-theme="dark"] .evidence-card {background:#1e242c;border-color:#3c4653;}
+[data-theme="dark"] .metric {color:#91beff;}
+[data-theme="dark"] .metric small {color:#afc9f3;}
+[data-theme="dark"] .tag {color:#b9d7ff;background:#283b52;}
+[data-theme="dark"] .evidence-note {color:#c2cedf;background:#213044;border-color:#76aaff;}
+[data-theme="dark"] .step {color:#9bc8ff;}
+[data-theme="dark"] .status-panel {background:linear-gradient(135deg,#202f45,#233655);}
+[data-theme="dark"] .site-footer {background:#171c23;border-color:var(--line);}
+[data-theme="dark"] .language-picker summary,[data-theme="dark"] .theme-toggle {background:#1e252e;color:#d5e0ee;border-color:#45505f;}
+[data-theme="dark"] .theme-toggle:hover,[data-theme="dark"] .language-picker[open] summary {background:#2c415c;color:#c3dfff;}
+[data-theme="dark"] .language-list {background:#232b35;border-color:#45505f;box-shadow:0 12px 40px #0007;}
+[data-theme="dark"] .language-list a:hover,[data-theme="dark"] .language-list a[aria-current=page] {background:#304963;color:#d1e5ff;}
+[data-theme="dark"] .article-card {background:#1d232b;border-color:#3e4957;}
+[data-theme="dark"] .article-card a:hover {background:#273442;}
+[data-theme="dark"] .article-cover {background:#2b3a50;}
+[data-theme="dark"] .article-arrow {background:#263749;border-color:#506888;color:#b4d4ff;}
+@media(max-width:950px){.header-controls{margin-inline-start:auto;}.language-picker{margin-inline-start:0;}}
+@media(max-width:550px){.header-controls{gap:5px;}.theme-toggle{width:34px;height:34px;}.theme-toggle svg{width:18px;height:18px;}}
